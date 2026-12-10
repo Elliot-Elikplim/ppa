@@ -66,7 +66,9 @@ pytest
 ```
 
 The tests run on CPU. They include multi-process checks with the gloo backend that compare ShardPPA against the
-single-process reference, plus negative controls that make sure a wrong setup is caught.
+single-process reference, plus negative controls that make sure a wrong setup is caught. Run them on Linux: on my
+Windows machine multi-process gloo hangs even for a two-process all-reduce with no PPA code involved, so the
+multi-process tests do not finish there.
 
 Train on your own text:
 
