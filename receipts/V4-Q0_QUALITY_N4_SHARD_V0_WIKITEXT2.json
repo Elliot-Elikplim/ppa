@@ -1,0 +1,113 @@
+{
+  "id": "V4-Q0_QUALITY_N4_SHARD_V0_WIKITEXT2",
+  "kind": "MEASURED (training), basic scale",
+  "date_utc": "2026-11-13T10:45:18+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "device": "NVIDIA T500"
+  },
+  "data": {
+    "text": "data/wikitext-2-raw (Salesforce/wikitext, wikitext-2-raw-v1; train / validation splits)",
+    "tokenizer": "PPA-v3/vocab/superbpe_160k (SuperBPE, 200k)",
+    "tokens": 2559025,
+    "train_tokens": 2317698,
+    "val_tokens": 241327
+  },
+  "settings": {
+    "device": "cuda",
+    "n": 4,
+    "steps": 600,
+    "seq": 512,
+    "lr": 0.001,
+    "seed": 0,
+    "eval_every": 100,
+    "models": "S_shard_v0",
+    "out": null,
+    "baseline": "..\\receipts\\V4-Q0_QUALITY_N4_EQUAL_COMPUTE_WIKITEXT2.json",
+    "tag": "SHARD_V0_WIKITEXT2",
+    "width": 256,
+    "doc_len": 128,
+    "corpus": "wikitext2"
+  },
+  "rows": [
+    {
+      "model": "S_shard_v0",
+      "base_model": "S_shard_v0",
+      "batch": 1,
+      "train_tokens_seen": 307200,
+      "train_epochs": 0.13254531004470815,
+      "config": {
+        "vocab_size": 200704,
+        "dim": 256,
+        "n_layers": 4,
+        "n_heads": 4,
+        "ffn_hidden": 1024,
+        "doc_len": 128,
+        "rope_base": 10000.0,
+        "norm_eps": 1e-05
+      },
+      "params": 105876736,
+      "final_val_loss": 6.778668665885926,
+      "best_val_loss": 6.778668665885926,
+      "curve": [
+        {
+          "step": 100,
+          "tokens": 51200,
+          "train_loss": 8.166790008544922,
+          "val_loss": 7.914550924301148
+        },
+        {
+          "step": 200,
+          "tokens": 102400,
+          "train_loss": 7.01856803894043,
+          "val_loss": 7.246569108963013
+        },
+        {
+          "step": 300,
+          "tokens": 153600,
+          "train_loss": 6.936233997344971,
+          "val_loss": 7.00216817855835
+        },
+        {
+          "step": 400,
+          "tokens": 204800,
+          "train_loss": 6.305624961853027,
+          "val_loss": 6.853801012039185
+        },
+        {
+          "step": 500,
+          "tokens": 256000,
+          "train_loss": 6.507693290710449,
+          "val_loss": 6.792720532417297
+        },
+        {
+          "step": 600,
+          "tokens": 307200,
+          "train_loss": 6.302197456359863,
+          "val_loss": 6.778668665885926
+        }
+      ],
+      "flops_per_token_counted": 82139136.0,
+      "train_seconds": 409.87834906578064,
+      "flops_vs_dense": 0.24517678990610328,
+      "train_compute_vs_dense": 0.24517678990610328,
+      "val_loss_minus_dense": 0.30042514801025444
+    }
+  ],
+  "baseline_from": "..\\receipts\\V4-Q0_QUALITY_N4_EQUAL_COMPUTE_WIKITEXT2.json",
+  "head_load_share_per_block_heldout": {
+    "id_range_blocks": [
+      0.9513067603111267,
+      0.031562983989715576,
+      0.015261449851095676,
+      0.0018688335549086332
+    ],
+    "frequency_blocks": [
+      0.27836504578590393,
+      0.23952561616897583,
+      0.24938775599002838,
+      0.23272158205509186
+    ]
+  }
+}

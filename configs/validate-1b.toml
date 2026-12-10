@@ -1,0 +1,37 @@
+# First production model: 8 GPUs x 170M shares = 1.38B (README.md). The shape comes from the number of
+# GPUs (one process per GPU), so the same file runs on more GPUs once the design passes 8 (see Limits in README.md).
+#   torchrun --nproc_per_node=8 -m ppa_train.train --config configs/validate-1b.toml
+
+data_dir = "/data/tokens"          # token shards (format ppa-tokens-v1)
+run_dir = "/runs/validate-1b"      # checkpoints, metrics, receipt
+
+seq = 8192                         # context window, stage 1 of the context plan (8K; attention covers the whole sequence)
+batch = 32                         # sequences per step = 262,144 unique tokens per step
+steps = 20_000
+lr = 3e-4
+min_lr_ratio = 0.1
+warmup_steps = 500
+weight_decay = 0.1
+grad_clip = 1.0
+seed = 0
+
+precision = "bf16"
+compile = true
+compile_overlap = true                 # measured: compiler reorders exchanges around computation
+exchange_impl = "functional"           # measured: traceable exchange keeps compiled graph intact
+fp8_head = true                        # measured: quality inside the bound at 1x tokens, +6% speed on 8 x H100
+
+log_every = 20
+ckpt_every = 1000
+keep_last = 3
+
+max_hours = 24.0
+max_cost_usd = 0.0                 # set before each run, with gpu_hour_usd
+gpu_hour_usd = 0.0
+
+[model]
+shape = "auto"                     # 170M per share at N = number of GPUs
+doc_len = 64                       # color segment: 64 consecutive tokens use one color's blocks in a layer
+attention = "full"                 # causal attention over the whole sequence, so the context window is `seq`
+vocab_size = 100352                # OLMo 2 tokenizer (allenai/dolma2-tokenizer), padded; decision 0002
+rope_base = 500000.0               # RoPE base for the 8K stage; each longer stage raises it

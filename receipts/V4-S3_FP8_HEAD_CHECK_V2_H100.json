@@ -1,0 +1,297 @@
+{
+  "id": "V4-S3_FP8_HEAD_CHECK_V2",
+  "kind": "MEASURED accuracy, speed and training quality",
+  "date_utc": "2026-11-13T19:04:01+00:00",
+  "git_commit": "fe171768e01c49e34d6a8e014d34031b8369fe44+uncommitted-PPA-v4-changes",
+  "environment": {
+    "torch": "2.10.0+cu128",
+    "gpus": [
+      "NVIDIA H100 80GB HBM3, 610.57.04, 1980 MHz"
+    ]
+  },
+  "accuracy": {
+    "tensorwise": {
+      "recipe": "tensorwise",
+      "shape": [
+        1000,
+        2048,
+        4096
+      ],
+      "scale_mult": 1.0,
+      "fwd_rel_err": 0.03748736530542374,
+      "fwd_cos": 0.9992971420288086,
+      "grad_x_rel_err": 0.058970965445041656,
+      "grad_x_cos": 0.9982600808143616,
+      "grad_w_rel_err": 0.05896774306893349,
+      "grad_w_cos": 0.9982599020004272,
+      "pass": true
+    },
+    "rowwise": {
+      "recipe": "rowwise",
+      "shape": [
+        1000,
+        2048,
+        4096
+      ],
+      "scale_mult": 1.0,
+      "fwd_rel_err": 0.037504181265830994,
+      "fwd_cos": 0.9992965459823608,
+      "grad_x_rel_err": 0.037507642060518265,
+      "grad_x_cos": 0.9992963671684265,
+      "grad_w_rel_err": 0.03743186220526695,
+      "grad_w_cos": 0.9992992281913757,
+      "pass": true
+    }
+  },
+  "negative_control": {
+    "tensorwise": {
+      "recipe": "tensorwise",
+      "shape": [
+        1000,
+        2048,
+        4096
+      ],
+      "scale_mult": 2.0,
+      "fwd_rel_err": 1.0002530813217163,
+      "fwd_cos": 0.9992971420288086,
+      "grad_x_rel_err": 0.058970965445041656,
+      "grad_x_cos": 0.9982600808143616,
+      "grad_w_rel_err": 1.0004136562347412,
+      "grad_w_cos": 0.9982599020004272,
+      "pass": false,
+      "caught": true
+    },
+    "rowwise": {
+      "recipe": "rowwise",
+      "shape": [
+        1000,
+        2048,
+        4096
+      ],
+      "scale_mult": 2.0,
+      "fwd_rel_err": 0.9994108080863953,
+      "fwd_cos": 0.9992965459823608,
+      "grad_x_rel_err": 0.037507642060518265,
+      "grad_x_cos": 0.9992963671684265,
+      "grad_w_rel_err": 0.03743186220526695,
+      "grad_w_cos": 0.9992992281913757,
+      "pass": false,
+      "caught": true
+    }
+  },
+  "speed": {
+    "shape_rows_width_words": [
+      5120,
+      2048,
+      25088
+    ],
+    "bf16_eager_ms": 3.9534720182418823,
+    "bf16_compiled_ms": 2.429311990737915,
+    "fp8_rowwise_eager_ms": 9.939504146575928,
+    "fp8_rowwise_compiled_ms": 2.509951949119568,
+    "fp8_tensorwise_eager_ms": 6.9088640213012695,
+    "fp8_tensorwise_compiled_ms": 1.9545599818229675
+  },
+  "quality": {
+    "settings": {
+      "n": 4,
+      "width": 256,
+      "doc_len": 128,
+      "seq": 512,
+      "steps": 600,
+      "lr": 0.001,
+      "corpus": "wikitext2",
+      "tokens_seen": 307200
+    },
+    "bound_nats": 0.02,
+    "fp8_minus_exact": {
+      "seed0": -0.001676058769225719,
+      "seed1": -0.0006604194641113281
+    },
+    "pass": true,
+    "rows": [
+      {
+        "model": "S_shard_v0",
+        "seed": 0,
+        "final_val_loss": 6.778668284416199,
+        "best_val_loss": 6.778668284416199,
+        "curve": [
+          {
+            "step": 100,
+            "tokens": 51200,
+            "train_loss": 8.166790008544922,
+            "val_loss": 7.914550876617431
+          },
+          {
+            "step": 200,
+            "tokens": 102400,
+            "train_loss": 7.0185675621032715,
+            "val_loss": 7.2465681552886965
+          },
+          {
+            "step": 300,
+            "tokens": 153600,
+            "train_loss": 6.936234951019287,
+            "val_loss": 7.002167344093323
+          },
+          {
+            "step": 400,
+            "tokens": 204800,
+            "train_loss": 6.305624961853027,
+            "val_loss": 6.853801321983338
+          },
+          {
+            "step": 500,
+            "tokens": 256000,
+            "train_loss": 6.507692813873291,
+            "val_loss": 6.792720055580139
+          },
+          {
+            "step": 600,
+            "tokens": 307200,
+            "train_loss": 6.3021955490112305,
+            "val_loss": 6.778668284416199
+          }
+        ],
+        "train_seconds": 26.23411512374878
+      },
+      {
+        "model": "S_shard_v0_fp8",
+        "seed": 0,
+        "final_val_loss": 6.776992225646973,
+        "best_val_loss": 6.776992225646973,
+        "curve": [
+          {
+            "step": 100,
+            "tokens": 51200,
+            "train_loss": 8.164443969726562,
+            "val_loss": 7.912177848815918
+          },
+          {
+            "step": 200,
+            "tokens": 102400,
+            "train_loss": 7.006231784820557,
+            "val_loss": 7.2520873069763185
+          },
+          {
+            "step": 300,
+            "tokens": 153600,
+            "train_loss": 6.939256191253662,
+            "val_loss": 6.992025637626648
+          },
+          {
+            "step": 400,
+            "tokens": 204800,
+            "train_loss": 6.292385578155518,
+            "val_loss": 6.850291347503662
+          },
+          {
+            "step": 500,
+            "tokens": 256000,
+            "train_loss": 6.4999494552612305,
+            "val_loss": 6.791641497612
+          },
+          {
+            "step": 600,
+            "tokens": 307200,
+            "train_loss": 6.304268836975098,
+            "val_loss": 6.776992225646973
+          }
+        ],
+        "train_seconds": 26.61968469619751
+      },
+      {
+        "model": "S_shard_v0",
+        "seed": 1,
+        "final_val_loss": 6.775479674339294,
+        "best_val_loss": 6.775479674339294,
+        "curve": [
+          {
+            "step": 100,
+            "tokens": 51200,
+            "train_loss": 7.828420639038086,
+            "val_loss": 7.803613376617432
+          },
+          {
+            "step": 200,
+            "tokens": 102400,
+            "train_loss": 7.6467814445495605,
+            "val_loss": 7.288821148872375
+          },
+          {
+            "step": 300,
+            "tokens": 153600,
+            "train_loss": 7.01503849029541,
+            "val_loss": 7.003597521781922
+          },
+          {
+            "step": 400,
+            "tokens": 204800,
+            "train_loss": 7.096004486083984,
+            "val_loss": 6.845790243148803
+          },
+          {
+            "step": 500,
+            "tokens": 256000,
+            "train_loss": 7.552383899688721,
+            "val_loss": 6.793516993522644
+          },
+          {
+            "step": 600,
+            "tokens": 307200,
+            "train_loss": 6.3768463134765625,
+            "val_loss": 6.775479674339294
+          }
+        ],
+        "train_seconds": 25.125844717025757
+      },
+      {
+        "model": "S_shard_v0_fp8",
+        "seed": 1,
+        "final_val_loss": 6.774819254875183,
+        "best_val_loss": 6.774819254875183,
+        "curve": [
+          {
+            "step": 100,
+            "tokens": 51200,
+            "train_loss": 7.822850227355957,
+            "val_loss": 7.801818037033081
+          },
+          {
+            "step": 200,
+            "tokens": 102400,
+            "train_loss": 7.6312994956970215,
+            "val_loss": 7.2776325941085815
+          },
+          {
+            "step": 300,
+            "tokens": 153600,
+            "train_loss": 7.0202484130859375,
+            "val_loss": 7.003660798072815
+          },
+          {
+            "step": 400,
+            "tokens": 204800,
+            "train_loss": 7.10394287109375,
+            "val_loss": 6.845304417610168
+          },
+          {
+            "step": 500,
+            "tokens": 256000,
+            "train_loss": 7.559282302856445,
+            "val_loss": 6.7943098783493046
+          },
+          {
+            "step": 600,
+            "tokens": 307200,
+            "train_loss": 6.394428253173828,
+            "val_loss": 6.774819254875183
+          }
+        ],
+        "train_seconds": 27.269644498825073
+      }
+    ]
+  },
+  "quality_recipe": "tensorwise (the default used by the models)",
+  "all_pass": true
+}

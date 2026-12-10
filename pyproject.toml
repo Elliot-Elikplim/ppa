@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppa-train"
+version = "0.1.0"
+description = "Train one dense model across N GPUs with PPA (ShardPPA): each GPU does 1/N of the work per token."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Elliot Elikplim Akpalu" }]
+requires-python = ">=3.11"
+dependencies = ["torch>=2.6,<2.11", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+data = ["tokenizers>=0.19"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
