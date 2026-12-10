@@ -1,0 +1,239 @@
+{
+  "id": "V4-Q0_QUALITY_N4_EQUAL_COMPUTE_WIKITEXT2",
+  "kind": "MEASURED (training), basic scale",
+  "date_utc": "2026-11-09T05:13:05+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "device": "NVIDIA T500"
+  },
+  "data": {
+    "text": "data/wikitext-2-raw (Salesforce/wikitext, wikitext-2-raw-v1; train / validation splits)",
+    "tokenizer": "PPA-v3/vocab/superbpe_160k (SuperBPE, 200k)",
+    "tokens": 2559025,
+    "train_tokens": 2317698,
+    "val_tokens": 241327
+  },
+  "settings": {
+    "device": "cuda",
+    "n": 4,
+    "steps": 600,
+    "seq": 512,
+    "lr": 0.001,
+    "seed": 0,
+    "eval_every": 100,
+    "models": "A_dense,B4_color_v3_freqblocks*4,A_dense*4",
+    "out": null,
+    "baseline": null,
+    "tag": "EQUAL_COMPUTE_WIKITEXT2",
+    "width": 256,
+    "doc_len": 128,
+    "corpus": "wikitext2"
+  },
+  "rows": [
+    {
+      "model": "A_dense",
+      "base_model": "A_dense",
+      "batch": 1,
+      "train_tokens_seen": 307200,
+      "train_epochs": 0.13254531004470815,
+      "config": {
+        "vocab_size": 200704,
+        "dim": 256,
+        "n_layers": 4,
+        "n_heads": 4,
+        "ffn_hidden": 1024,
+        "doc_len": 128,
+        "rope_base": 10000.0,
+        "norm_eps": 1e-05
+      },
+      "params": 106957056,
+      "final_val_loss": 6.478243517875671,
+      "best_val_loss": 6.478243517875671,
+      "curve": [
+        {
+          "step": 100,
+          "tokens": 51200,
+          "train_loss": 7.488889217376709,
+          "val_loss": 7.2400510787963865
+        },
+        {
+          "step": 200,
+          "tokens": 102400,
+          "train_loss": 6.678725242614746,
+          "val_loss": 6.828418326377869
+        },
+        {
+          "step": 300,
+          "tokens": 153600,
+          "train_loss": 6.690522193908691,
+          "val_loss": 6.649833846092224
+        },
+        {
+          "step": 400,
+          "tokens": 204800,
+          "train_loss": 6.04304313659668,
+          "val_loss": 6.548920750617981
+        },
+        {
+          "step": 500,
+          "tokens": 256000,
+          "train_loss": 6.195724010467529,
+          "val_loss": 6.489797878265381
+        },
+        {
+          "step": 600,
+          "tokens": 307200,
+          "train_loss": 6.105113506317139,
+          "val_loss": 6.478243517875671
+        }
+      ],
+      "flops_per_token_counted": 335020032.0,
+      "train_seconds": 323.0595200061798,
+      "flops_vs_dense": 1.0,
+      "train_compute_vs_dense": 1.0,
+      "val_loss_minus_dense": 0.0
+    },
+    {
+      "model": "B4_color_v3_freqblocks*4",
+      "base_model": "B4_color_v3_freqblocks",
+      "batch": 4,
+      "train_tokens_seen": 1228800,
+      "train_epochs": 0.5301812401788326,
+      "config": {
+        "vocab_size": 200704,
+        "dim": 256,
+        "n_layers": 4,
+        "n_heads": 4,
+        "ffn_hidden": 1024,
+        "doc_len": 128,
+        "rope_base": 10000.0,
+        "norm_eps": 1e-05
+      },
+      "params": 106962176,
+      "final_val_loss": 6.363680458068847,
+      "best_val_loss": 6.363680458068847,
+      "curve": [
+        {
+          "step": 100,
+          "tokens": 204800,
+          "train_loss": 7.256023406982422,
+          "val_loss": 7.410806632041931
+        },
+        {
+          "step": 200,
+          "tokens": 409600,
+          "train_loss": 6.810415744781494,
+          "val_loss": 6.809362292289734
+        },
+        {
+          "step": 300,
+          "tokens": 614400,
+          "train_loss": 6.251619815826416,
+          "val_loss": 6.574895691871643
+        },
+        {
+          "step": 400,
+          "tokens": 819200,
+          "train_loss": 6.4204277992248535,
+          "val_loss": 6.4216636419296265
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "train_loss": 6.043228626251221,
+          "val_loss": 6.378191995620727
+        },
+        {
+          "step": 600,
+          "tokens": 1228800,
+          "train_loss": 6.330455303192139,
+          "val_loss": 6.363680458068847
+        }
+      ],
+      "flops_per_token_counted": 83785728.0,
+      "train_seconds": 400.55949354171753,
+      "flops_vs_dense": 0.2500916960093897,
+      "train_compute_vs_dense": 1.0003667840375587,
+      "val_loss_minus_dense": -0.11456305980682391
+    },
+    {
+      "model": "A_dense*4",
+      "base_model": "A_dense",
+      "batch": 4,
+      "train_tokens_seen": 1228800,
+      "train_epochs": 0.5301812401788326,
+      "config": {
+        "vocab_size": 200704,
+        "dim": 256,
+        "n_layers": 4,
+        "n_heads": 4,
+        "ffn_hidden": 1024,
+        "doc_len": 128,
+        "rope_base": 10000.0,
+        "norm_eps": 1e-05
+      },
+      "params": 106957056,
+      "final_val_loss": 6.140363383293152,
+      "best_val_loss": 6.140363383293152,
+      "curve": [
+        {
+          "step": 100,
+          "tokens": 204800,
+          "train_loss": 6.53251838684082,
+          "val_loss": 6.745087385177612
+        },
+        {
+          "step": 200,
+          "tokens": 409600,
+          "train_loss": 6.351701736450195,
+          "val_loss": 6.392733764648438
+        },
+        {
+          "step": 300,
+          "tokens": 614400,
+          "train_loss": 5.822117805480957,
+          "val_loss": 6.290875506401062
+        },
+        {
+          "step": 400,
+          "tokens": 819200,
+          "train_loss": 6.029112815856934,
+          "val_loss": 6.17422034740448
+        },
+        {
+          "step": 500,
+          "tokens": 1024000,
+          "train_loss": 5.600880146026611,
+          "val_loss": 6.156036639213562
+        },
+        {
+          "step": 600,
+          "tokens": 1228800,
+          "train_loss": 5.942283630371094,
+          "val_loss": 6.140363383293152
+        }
+      ],
+      "flops_per_token_counted": 335020032.0,
+      "train_seconds": 3779.4187893867493,
+      "flops_vs_dense": 1.0,
+      "train_compute_vs_dense": 4.0,
+      "val_loss_minus_dense": -0.33788013458251953
+    }
+  ],
+  "baseline_from": null,
+  "head_load_share_per_block_heldout": {
+    "id_range_blocks": [
+      0.9513067603111267,
+      0.031562983989715576,
+      0.015261449851095676,
+      0.0018688335549086332
+    ],
+    "frequency_blocks": [
+      0.27836504578590393,
+      0.23952561616897583,
+      0.24938775599002838,
+      0.23272158205509186
+    ]
+  }
+}

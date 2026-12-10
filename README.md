@@ -34,7 +34,8 @@ All numbers come from the files in `receipts/` unless marked as counted.
 | Bytes sent per GPU per token | 15,232 at N = 8 and 7,560 at N = 64, counted |
 | Training speed, 8 x H100, 32,768 tokens per step | 3.70M unique tokens/s, 3.90M with the FP8 vocabulary head |
 | Exactness | 2 and 4 real processes match the single-process reference in loss and every gradient (float64) |
-| Quality at small scale (N = 4, width 256, 2 seeds) | 0.307 nats per token from a dense model trained on the same tokens |
+| Quality at small scale (N = 4, width 256, WikiText-2, 600 steps) | validation loss 6.779 against 6.478 for a dense model of the same size on the same tokens: 0.30 nats behind |
+| Against dense tensor parallel on the same GPUs (compiled, same model shape) | 8 x B300: 1.27M against 322k tokens/s (3.9x); 4 x B300: 440k against 178k (2.5x). PPA is faster because each GPU does 1/N of the work per token; the quality row above is the price at small scale |
 | FP8 vocabulary head | changes the loss by -0.0017 and -0.0007 nats, inside the bound set before the run |
 
 ## Limits
