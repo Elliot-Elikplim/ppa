@@ -7,8 +7,10 @@
 3. A hybrid model trains: loss falls on a repeating pattern.
 """
 import torch
+import torch.nn.functional as F
 
 from ppa_train.config import ModelConfig
+from ppa_train.model.layers import rms_norm, rope_tables
 from ppa_train.model.shard import ShardPPAReference, avs_scan
 
 
@@ -38,10 +40,13 @@ def _model(seed=0):
 
 
 def _hidden(m, ids):
-    import sys, os
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-    from tinystories import trunk
-    return trunk(m, ids)
+    """Final normed hidden states [B*T, dim]: the same steps as ShardPPAReference.forward, without the head."""
+    c, (b, t) = m.c, ids.shape
+    x = F.embedding(ids, m.embed).view(b, t, m.n, m.w)
+    cos, sin = rope_tables(t, c.head_dim, c.rope_base, ids.device, x.dtype)
+    for layer in m.layers:
+        x = layer(x, cos, sin, c.doc_len, t)
+    return rms_norm(x.reshape(b * t, c.dim), m.norm_f, c.norm_eps)
 
 
 def test_hybrid_is_causal():
